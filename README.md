@@ -1,350 +1,66 @@
-# 🔧 FixMate — Repair Service Marketplace
+# BecheDaw Web (`bechedaw`)
 
-FixMate is a modern repair service marketplace where customers can find trusted technicians, explore repair services, and book professional repair services. Technicians can manage their services and booking requests, while administrators can manage users, services, and all booking activities.
+Next.js (App Router) frontend for **BecheDaw**, a multi-vendor e-commerce marketplace where buyers can shop, sellers can manage listings and orders, and admins can oversee the platform.
 
-The platform aims to make repair services easier, faster, and more accessible.
+## Tech Stack
 
-## 🌐 Project Overview
+- **Framework:** Next.js 16 (App Router, Turbopack, React 19, React Compiler)
+- **Styling:** Tailwind CSS v4, shadcn/ui, Base UI, Lucide icons
+- **Authentication:** Better Auth (`better-auth` + `@better-auth/mongo-adapter`)
+- **AI Assistant:** Google Gemini (`gemini-3.5-flash-lite`) via `/api/chat`
+- **Image Uploads:** ImgBB API
 
-FixMate connects customers with professional technicians for different types of repair services, including smartphones, laptops, air conditioners, refrigerators, televisions, washing machines, and electrical equipment.
+## Features
 
-### Key Features
+- **Storefront & Discovery:** Daraz-style homepage with category sidebar, banner carousel, flash sale countdown, category directory (`/categories`), search & filter catalog (`/products`), product details & buyer reviews (`/products/[id]`), About Us (`/about`), and Contact (`/contact`).
+- **Shopping & Checkout:** Persistent shopping cart (`/cart`) and wishlist (`/wishlist`), supporting both **Stripe Checkout** and **Cash on Delivery (COD)**.
+- **Role-Based Dashboards:**
+  - **Buyer (`/dashboard/customer`):** Overview, order tracking, Stripe payment checkout, and payment history.
+  - **Seller (`/dashboard/seller`):** Overview, add product, manage listings (pause/activate/edit/delete), incoming orders, and active shipments.
+  - **Admin (`/dashboard/admin`):** Overview, user role management, product approval/moderation, order management, and transaction history.
+- **BecheDaw AI Chatbot:** Floating Gemini-powered shopping assistant with live catalog awareness.
 
-- User registration and authentication
-- Role-based dashboards for customers, technicians, and administrators
-- Browse and search repair services
-- Filter services by category and service mode
-- View detailed service information
-- Book repair services
-- Customer booking management
-- Technician service management
-- Technician booking request management
-- Admin user management
-- Admin service management
-- Admin booking request monitoring
-- Profile management with profile image upload
-- Secure payment integration with Stripe
+## Environment Variables
 
-## 🛠️ Technology Stack
+Copy `.env.example` to `.env` and fill in your values:
 
-### Frontend
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- shadcn/ui
-- Lucide React
-- Next.js App Router
-
-### Backend
-- Node.js
-- Express.js
-- MongoDB
-- JSON Web Token (JWT)
-- REST API
-
-### Third-Party Services
-- **ImgBB:** Profile and service image hosting
-- **Stripe:** Online payment integration
-
-## 👥 User Roles
-
-### 1. Customer
-- Create an account and log in.
-- Browse available repair services.
-- Search and filter services.
-- View service details and technician information.
-- Book a repair service.
-- View and manage booking requests.
-- Contact technicians.
-
-### 2. Technician
-- Manage technician profile.
-- Add new repair services.
-- Edit and manage existing services.
-- View booking requests from customers.
-- Search and filter booking requests.
-- Contact customers.
-- Track booking statuses.
-
-### 3. Administrator
-- Access the admin dashboard.
-- View platform statistics.
-- Manage all registered users.
-- View and manage repair services.
-- Monitor all customer booking requests.
-- Review platform activities.
-
-## 📂 Frontend Project Structure
-
-```text
-fixmate/
-├── public/
-│
-├── src/
-│   ├── app/
-│   │   ├── (auth)/
-│   │   │   ├── signin/
-│   │   │   ├── signup/
-│   │   │   └── forgot-password/
-│   │   │
-│   │   ├── dashboard/
-│   │   │   ├── admin/
-│   │   │   │   ├── page.tsx
-│   │   │   │   ├── users/
-│   │   │   │   ├── services/
-│   │   │   │   └── requests/
-│   │   │   │
-│   │   │   ├── customer/
-│   │   │   │   └── bookings/
-│   │   │   │
-│   │   │   └── technician/
-│   │   │       ├── requests/
-│   │   │       └── services/
-│   │   │
-│   │   ├── services/
-│   │   │   ├── page.tsx
-│   │   │   └── [id]/
-│   │   │
-│   │   ├── about/
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   │
-│   ├── components/
-│   │   ├── ui/
-│   │   ├── layout/
-│   │   ├── services/
-│   │   └── dashboard/
-│   │       ├── admin/
-│   │       ├── customer/
-│   │       └── technician/
-│   │
-│   ├── lib/
-│   └── types/
-│
-├── .env.local
-├── next.config.ts
-├── package.json
-└── README.md
+```env
+BETTER_AUTH_SECRET=your_better_auth_secret
+BETTER_AUTH_URL=http://localhost:3000
+MONGO_CLIENT_URI=your_mongodb_connection_string
+NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_PUBLIC_IMGBB_API_KEY=your_imgbb_api_key
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-*The structure above is a suggested overview; adjust folder names to match your actual repository.*
-
-## ⚙️ Installation and Setup
-
-### Prerequisites
-
-Make sure you have installed:
-
-- Node.js (18.18 or newer recommended)
-- npm
-- MongoDB database
-- Git
-
-### 1. Clone the Repository
-
-```bash
-git clone git@github.com:shakhawat06/fixmate.git
-cd fixmate
-```
-
-### 2. Install Dependencies
+## Local Development
 
 ```bash
 npm install
-```
-
-### 3. Configure Environment Variables
-
-Create a `.env.local` file in the frontend project root.
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:8000
-
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
-```
-
-Replace the values with your actual configuration.
-
-Keep secret keys and sensitive credentials on the backend. Never expose your Stripe secret key or JWT secret through a `NEXT_PUBLIC_` variable.
-
-### 4. Start the Development Server
-
-```bash
 npm run dev
 ```
 
-Open your browser:
+Available scripts:
+- `npm run dev` — Start development server
+- `npm run build` — Create production build
+- `npm start` — Start production server
+- `npm run lint` — Run ESLint
 
-```text
-http://localhost:3000
-```
+## Key Routes
 
-### 5. Build for Production
+- `/` — Marketplace homepage
+- `/products` — Browse, search, filter, and sort listings
+- `/products/[id]` — Product detail, buy/cart actions, and reviews
+- `/categories` — All marketplace categories with live item counts
+- `/cart` & `/wishlist` — Shopping cart and saved items
+- `/about` & `/contact` — About BecheDaw and Contact page
+- `/signin` & `/signup` — Login and Buyer/Seller registration
+- `/dashboard` — Role-based redirect to Buyer, Seller, or Admin dashboard
+- `/api/auth/[...all]` — Better Auth handler
+- `/api/chat` — Gemini AI chatbot endpoint
 
-```bash
-npm run build
-npm start
-```
+## Vercel Deployment
 
-## 🔐 Authentication and Authorization
-
-FixMate uses JWT-based authentication on the backend.
-
-The application supports three user roles:
-
-| Role | Access |
-|---|---|
-| Customer | Browse services and manage bookings |
-| Technician | Manage services and booking requests |
-| Admin | Manage users, services, and all bookings |
-
-Protected backend endpoints must validate the JWT and verify the user's role before allowing access.
-
-## 🗄️ Main Data Models
-
-### User
-
-| Field | Type |
-|---|---|
-| `_id` | ObjectId |
-| `name` | String |
-| `email` | String |
-| `image` | String |
-| `role` | customer / technician / admin |
-| `phone` | String |
-| `area` | String |
-| `bio` | String |
-
-### Service
-
-| Field | Type |
-|---|---|
-| `_id` | ObjectId |
-| `title` | String |
-| `category` | String |
-| `description` | String |
-| `image` | String |
-| `basePrice` | Number |
-| `estimatedDuration` | String |
-| `serviceMode` | String |
-| `serviceArea` | String |
-| `technicianName` | String |
-| `technicianEmail` | String |
-| `approvalStatus` | String |
-| `isAvailable` | Boolean |
-
-### Booking
-
-| Field | Type |
-|---|---|
-| `_id` | ObjectId |
-| `serviceId` | String |
-| `title` | String |
-| `price` | Number |
-| `imgae` | String |
-| `userName` | String |
-| `userEmail` | String |
-| `technicianEmail` | String |
-| `stutus` | String |
-
-**Note:** The current booking field names `imgae` and `stutus` are retained for compatibility with the existing database structure. Consider migrating them to `image` and `status` for consistency.
-
-## 🔌 API Integration
-
-The frontend communicates with the backend through REST API endpoints.
-
-Example API routes:
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/users` | Register a user |
-| GET | `/users` | Get users |
-| GET | `/users/:id` | Get user details |
-| GET | `/services` | Get all services |
-| GET | `/services/:id` | Get service details |
-| POST | `/services` | Create a service |
-| PATCH | `/services/:id` | Update a service |
-| DELETE | `/services/:id` | Delete a service |
-| POST | `/bookings` | Create a booking |
-| GET | `/bookings` | Get booking requests |
-| PATCH | `/bookings/:id` | Update booking status |
-
-*These are example endpoint conventions. Adjust them to match the implemented backend routes.*
-
-## 💳 Payment Integration
-
-FixMate is designed to support Stripe for secure online payments.
-
-Planned payment workflow:
-
-1. Customer selects a repair service.
-2. Customer creates a booking.
-3. Backend creates a Stripe Checkout Session.
-4. Customer completes payment through Stripe.
-5. Backend verifies payment using Stripe's trusted server-side flow or webhook.
-6. Booking payment status is updated.
-
-Never trust payment success information sent directly from the frontend.
-
-## 🖼️ Image Upload
-
-FixMate uses ImgBB for image hosting.
-
-Images can be uploaded for:
-
-- User profile pictures
-- Technician service images
-
-The frontend or backend uploads images using the ImgBB API and stores the returned image URL in MongoDB.
-
-Keep the ImgBB API key private and configure uploads securely.
-
-## 🚀 Deployment
-
-### Frontend
-The Next.js application can be deployed using Vercel.
-
-1. Push the project to GitHub.
-2. Import the repository into Vercel.
-3. Configure the environment variables.
-4. Deploy the application.
-
-### Backend
-The Node.js and Express API can be deployed using Vercel or another Node.js hosting provider.
-
-Configure MongoDB, JWT, ImgBB, and Stripe credentials in the backend hosting environment.
-
-## 🔒 Security Considerations
-
-- Validate all incoming API requests.
-- Protect private routes with JWT authentication.
-- Enforce role-based authorization on the backend.
-- Never expose secret API keys in frontend code.
-- Validate uploaded images and file types.
-- Verify Stripe payments on the server.
-- Restrict customers to their own bookings.
-- Restrict technicians to their assigned booking requests.
-- Allow administrators to access all bookings only after authorization.
-
-## 🎯 Future Improvements
-
-- Real-time booking notifications
-- Technician ratings and customer reviews
-- Advanced booking scheduling
-- Booking cancellation and refund management
-- Online payment history
-- Email notifications
-- Admin analytics and reporting
-- Technician verification system
-- Live chat between customers and technicians
-
-## 👨‍💻 Author
-
-**FixMate — Repair Service Marketplace**
-
-Built to make finding and booking reliable repair services simple and convenient.
-
----
-
-⭐ If you find this project useful, consider giving it a star on GitHub.
+1. Set the Vercel **Root Directory** to `web`.
+2. Add all required environment variables in Vercel Project Settings (`BETTER_AUTH_URL` set to your deployed `web` URL, and `NEXT_PUBLIC_API_URL` set to your deployed `app` backend URL).
+3. Ensure MongoDB Atlas Network Access allows connections from Vercel.
