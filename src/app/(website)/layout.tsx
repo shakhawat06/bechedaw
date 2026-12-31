@@ -1,0 +1,45 @@
+"use client";
+
+import { Geist_Mono, Roboto } from "next/font/google";
+import "./../globals.css";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
+import { Toaster } from "@/components/ui/toast";
+import { CartProvider } from "@/components/cart/cart-context";
+import { WishlistProvider } from "@/components/cart/wishlist-context";
+import { GeminiChatbot } from "@/components/chat/GeminiChatbot";
+
+const robotoRegular = Roboto({
+  variable: "--font-roboto",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${robotoRegular.variable} ${geistMono.variable} h-full antialiased dark`}
+    >
+      <body className="min-h-full flex flex-col">
+        <CartProvider>
+          <WishlistProvider>
+            <Navbar />
+            {children}
+            <Toaster />
+            <Footer />
+            <GeminiChatbot />
+          </WishlistProvider>
+        </CartProvider>
+      </body>
+    </html>
+  );
+}
